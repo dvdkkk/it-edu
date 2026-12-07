@@ -3,6 +3,7 @@ import { COURSE_SUMMARY, COMPANY_INFO } from '../data/bootcampData';
 import aiChipBg from '../assets/images/ai_chip_original_bg_1785136173674.jpg';
 import { ScrollReveal } from './ScrollReveal';
 import { CONSULTATION_URL, handleSmartPhoneClick } from '../utils/consultation';
+import { useLiveCourseSchedule } from '../utils/sheetSchedule';
 import {
   Sparkles,
   MapPin,
@@ -24,6 +25,8 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onOpenCalculator }) => {
+  const { schedule: liveDuration, isLoading: isScheduleLoading } = useLiveCourseSchedule(COURSE_SUMMARY.duration);
+
   return (
     <section id="hero" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden w-full max-w-full">
       {/* AI Chip Tech Background Image & Edge Blending */}
@@ -107,9 +110,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
                   <div className="p-2 rounded-lg bg-[#c5a47e]/10 text-[#c5a47e] mt-0.5">
                     <Calendar className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <span className="text-xs font-medium text-gray-400 block">개강일정</span>
-                    <span className="text-sm font-bold text-white">{COURSE_SUMMARY.duration}</span>
+                    {isScheduleLoading ? (
+                      <div className="mt-1 h-5 w-40 rounded bg-white/10 animate-pulse" aria-label="개강일정 불러오는 중" />
+                    ) : (
+                      <span className="text-sm font-bold text-white whitespace-pre-line leading-snug block">
+                        {liveDuration}
+                      </span>
+                    )}
                   </div>
                 </div>
 

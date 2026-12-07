@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { Bot, Sparkles, Send, X, MessageSquare, ChevronRight, User } from 'lucide-react';
+import { COURSE_SUMMARY } from '../data/bootcampData';
+import { useLiveCourseSchedule } from '../utils/sheetSchedule';
 
 export const AiCourseAssistant: React.FC<{ onOpenApplication: () => void }> = ({ onOpenApplication }) => {
+  const { schedule: liveSchedule } = useLiveCourseSchedule(COURSE_SUMMARY.duration);
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Array<{ sender: 'bot' | 'user'; text: string }>>([
     {
@@ -36,8 +39,9 @@ export const AiCourseAssistant: React.FC<{ onOpenApplication: () => void }> = ({
 
       if (lower.includes('비전공자') || lower.includes('전공')) {
         botReply = '네! 수강생의 70% 이상이 비전공자입니다. 1단계 Java 기초부터 단계별 밀착 코칭이 진행되며, 1:1 취업 컨설팅까지 제공되어 비전공자분들도 성공적으로 취업하고 있습니다.';
-      } else if (lower.includes('기간') || lower.includes('시간') || lower.includes('일정')) {
-        botReply = '교육기간은 6개월과정 이며, 월~금 09:00~17:50 (100% 오프라인)로 진행됩니다.';
+      } else if (lower.includes('기간') || lower.includes('시간') || lower.includes('일정') || lower.includes('개강')) {
+        const formattedSchedule = liveSchedule.replace(/\n+/g, ' / ');
+        botReply = `교육기간은 6개월과정 이며, 월~금 09:00~17:50 (100% 오프라인)로 진행됩니다. 현재 개강일정은 [${formattedSchedule}] 입니다.`;
       } else if (lower.includes('지원금') || lower.includes('수강료') || lower.includes('비용') || lower.includes('0원')) {
         botReply = '원 수강료는 9,493,000원에서 국민내일배움카드 지원 시 자부담금 0원~400,000원 수준으로 수강 가능합니다. 또한 국민취업지원제도 연계 시 월 최대 80만원의 훈련장려금을 받으실 수 있습니다!';
       } else if (lower.includes('신청') || lower.includes('절차') || lower.includes('상담')) {
