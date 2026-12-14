@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Phone, Calculator, Menu, X, ChevronRight, Award } from 'lucide-react';
 import { KLogoIcon } from './KLogoIcon';
 import { COMPANY_INFO } from '../data/bootcampData';
-import { CONSULTATION_URL, handleSmartPhoneClick } from '../utils/consultation';
+import { CONSULTATION_URL, handlePhoneClick } from '../utils/navigation';
 
 interface NavbarProps {
   onOpenApplication: () => void;
@@ -21,24 +21,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: '교육소개', href: '#hero' },
-    { name: '핵심포인트', href: '#keypoints' },
-    { name: '취업처', href: '#employment' },
-    { name: '취업지원', href: '#careersupport' },
-    { name: '커리큘럼', href: '#curriculum' },
-    { name: '수강후기', href: '#interviews' },
-    { name: 'FAQ', href: '#faq' },
-  ];
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const navLinks = [
+    {
+      name: 'AI풀스택개발',
+      href: '/fullstack.html',
+      active:
+        currentPath.includes('fullstack.html') ||
+        currentPath.includes('index.html') ||
+        currentPath === '/' ||
+        currentPath === '',
+    },
+    {
+      name: 'AI클라우드',
+      href: '/cloud.html',
+      active:
+        currentPath.includes('cloud.html') && !currentPath.includes('goodmit-cloud.html'),
+    },
+    {
+      name: 'AI솔루션엔지니어(선도)',
+      href: '/goodmit-cloud.html',
+      active: currentPath.includes('goodmit-cloud.html'),
+    },
+  ];
 
   return (
     <header
@@ -50,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo & Brand Identity */}
-        <a href="#hero" className="flex items-center gap-2.5 sm:gap-3 group py-1 transition-all">
+        <a href="/index.html" className="flex items-center gap-2.5 sm:gap-3 group py-1 transition-all">
           <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#161822] border border-[#c5a47e]/35 p-1 flex items-center justify-center shadow-md group-hover:border-[#c5a47e] group-hover:scale-105 transition-all shrink-0">
             <KLogoIcon className="w-full h-full rounded-lg" />
           </div>
@@ -65,8 +71,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
             <a
               key={link.name}
               href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="text-sm xl:text-base font-semibold text-gray-200 hover:text-white hover:bg-[#c5a47e]/15 hover:text-[#c5a47e] px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap"
+              className={`text-sm xl:text-base font-semibold px-4 py-1.5 rounded-full transition-all whitespace-nowrap ${
+                link.active
+                  ? 'bg-gradient-to-r from-[#c5a47e] to-[#a37f55] text-black font-black shadow-md'
+                  : 'text-gray-200 hover:text-white hover:bg-[#c5a47e]/15 hover:text-[#c5a47e]'
+              }`}
             >
               {link.name}
             </a>
@@ -79,9 +88,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
             href={CONSULTATION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(e) => handleSmartPhoneClick(e, COMPANY_INFO.phone)}
+            onClick={(e) => handlePhoneClick(e, COMPANY_INFO.phone)}
             className="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-gray-300 hover:text-white px-2 py-2 transition-colors cursor-pointer"
-            title={`전화문의 ${COMPANY_INFO.phone}`}
+            title={`교육문의 ${COMPANY_INFO.phone} (PC: 상담신청 / 모바일: 전화연결)`}
           >
             <Phone className="w-3.5 h-3.5 text-[#c5a47e]" />
             <span>{COMPANY_INFO.phone}</span>
@@ -130,13 +139,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#0a0b0d]/98 border-b border-[#c5a47e]/20 px-4 pt-3 pb-6 space-y-4 backdrop-blur-xl animate-in slide-in-from-top duration-200">
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="text-sm font-medium text-gray-300 hover:text-[#c5a47e] hover:bg-[#c5a47e]/10 p-2.5 rounded-lg text-center bg-[#12141a] border border-[#c5a47e]/10"
+                className={`text-sm font-bold p-3 rounded-xl text-center border transition-all ${
+                  link.active
+                    ? 'bg-[#c5a47e] text-black border-[#c5a47e] shadow-md'
+                    : 'bg-[#12141a] text-gray-300 hover:text-white border-[#c5a47e]/20'
+                }`}
               >
                 {link.name}
               </a>

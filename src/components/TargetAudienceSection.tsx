@@ -2,7 +2,7 @@ import React from 'react';
 import { TARGET_AUDIENCE } from '../data/bootcampData';
 import { Compass, Cpu, Target, Sparkles, CheckCircle2, ArrowRight, ShieldCheck, UserPlus, Gift } from 'lucide-react';
 import { ScrollReveal, StaggerContainer, StaggerItem } from './ScrollReveal';
-import { openConsultationWindow } from '../utils/consultation';
+import { openConsultationPage } from '../utils/navigation';
 
 export const TargetAudienceSection: React.FC = () => {
   const getIcon = (iconName: string) => {
@@ -20,8 +20,8 @@ export const TargetAudienceSection: React.FC = () => {
     }
   };
 
-  const handleInquiryClick = () => {
-    openConsultationWindow();
+  const handleInquiryAction = () => {
+    openConsultationPage();
   };
 
   return (
@@ -144,7 +144,7 @@ export const TargetAudienceSection: React.FC = () => {
 
               {/* Action Button */}
               <button
-                onClick={handleInquiryClick}
+                onClick={handleInquiryAction}
                 className="shrink-0 px-7 py-4 rounded-xl bg-gradient-to-r from-[#c5a47e] via-[#e2d1c3] to-[#c5a47e] text-[#0a0b0d] font-black text-sm sm:text-base hover:shadow-[0_0_25px_rgba(197,164,126,0.6)] transition-all duration-300 transform hover:scale-105 flex items-center gap-2 group shadow-xl"
               >
                 <span>무료 수강상담 & 지원금 조회</span>

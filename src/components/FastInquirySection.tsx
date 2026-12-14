@@ -1,24 +1,14 @@
 import React from 'react';
-import {
-  Sparkles,
-  Phone,
-  MapPin,
-  Clock,
-  CheckCircle2,
-  ExternalLink,
-  ShieldCheck,
-} from 'lucide-react';
-import { COMPANY_INFO } from '../data/bootcampData';
+import { Phone, MapPin, ArrowRight, ExternalLink, Sparkles, CheckCircle2, ShieldCheck, Clock } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
-import { CONSULTATION_URL, handleSmartPhoneClick } from '../utils/consultation';
+import { COMPANY_INFO } from '../data/bootcampData';
+import { CONSULTATION_URL, handlePhoneClick, openConsultationPage } from '../utils/navigation';
 
 interface FastInquirySectionProps {
   onOpenApplication?: () => void;
 }
 
 export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
-  const phoneNumber = COMPANY_INFO.phone || '010-4631-2547';
-
   return (
     <section id="fast-inquiry" className="bg-[#ffcc00] text-black py-16 md:py-24 relative overflow-hidden w-full max-w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,17 +45,19 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold text-black/70">전화 문의</span>
-                      
+                      <span className="text-[10px] font-bold bg-black text-white px-2 py-0.5 rounded-full">
+                        PC: 상담신청 / 모바일: 바로연결
+                      </span>
                     </div>
                     <a
                       href={CONSULTATION_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={(e) => handleSmartPhoneClick(e, phoneNumber)}
+                      onClick={(e) => handlePhoneClick(e, COMPANY_INFO.phone)}
                       className="text-2xl sm:text-3xl font-black text-black tracking-tight hover:opacity-80 transition-opacity block cursor-pointer"
-                      title={`전화 문의 (${phoneNumber})`}
+                      title={`전화 문의 (${COMPANY_INFO.phone})`}
                     >
-                      {phoneNumber}
+                      {COMPANY_INFO.phone}
                     </a>
                   </div>
                 </div>
@@ -89,7 +81,7 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
               </p>
             </div>
 
-            {/* RIGHT COLUMN: Consultation CTA Card */}
+            {/* RIGHT COLUMN: New Prominent Consultation CTA Card (Side-by-side with text) */}
             <div className="lg:col-span-6">
               <div
                 id="fast-inquiry-form"
@@ -128,7 +120,7 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm font-bold text-gray-800">
-                      매월 최대 80만원 훈련장려금 수령 대상 여부 안내
+                      매월 최대 30 ~ 80만원 훈련장려금 수령 대상 여부 안내
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
@@ -164,3 +156,4 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
     </section>
   );
 };
+
