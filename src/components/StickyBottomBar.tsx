@@ -1,7 +1,7 @@
 import React from 'react';
 import { Sparkles, Phone, ArrowRight, Zap, Calculator } from 'lucide-react';
-import { CONSULTATION_URL, handlePhoneClick } from '../utils/navigation';
 import { COMPANY_INFO } from '../data/bootcampData';
+import { CONSULTATION_URL, handlePhoneClick } from '../utils/navigation';
 
 interface StickyBottomBarProps {
   onOpenApplication: () => void;
